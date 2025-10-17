@@ -1,0 +1,12 @@
+version: "3.8"
+services:
+  market-data:
+    build: .
+    container_name: market-data
+    ports:
+      - "8080:8080"
+    environment:
+      - REFRESH_CRON=*/5 * * * *
+      - OUTPUT_DIR=/data
+    volumes:
+      - ./data:/data
